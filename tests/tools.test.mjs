@@ -46,7 +46,7 @@ test('signature export preserves pages and placement on rotated, cropped pages',
   await preview.destroy(); await rendered.destroy();
 });
 
-test('portal retains old links and exposes both tools and five external links', async () => {
+test('portal retains old links and exposes both tools and four external systems', async () => {
   const html = await readFile('index.html', 'utf8');
   const text = html.match(/const PLATFORMS = (\[[\s\S]*?\n\]);/)[1];
   const platforms = Function('return ' + text)();
@@ -57,6 +57,6 @@ test('portal retains old links and exposes both tools and five external links', 
   assert.ok(scripts.every(p => /\/macros\/s\/[\w-]+\/exec(\?.*)?$/.test(p.url)), 'Apps Script links must end in /exec');
   assert.equal(new Set(scripts.map(p => p.url)).size, scripts.length, 'no duplicate platform links');
   assert.ok(platforms.every(p => p.category && p.name && p.icon));
-  assert.equal(platforms.filter(p => p.external).length, 5);
+  assert.equal(platforms.filter(p => p.external).length, 4);
   assert.ok(platforms.filter(p => p.external).every(p => !p.url.includes('TransactionId')));
 });
